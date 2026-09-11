@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATA_DIR=/data
+      - MAX_UPLOAD_MB=20
+      - WORKER_CONCURRENCY=2
+      - RETENTION_HOURS=24
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    volumes:
+      - quickfiller-data:/data
+volumes:
+  quickfiller-data:
