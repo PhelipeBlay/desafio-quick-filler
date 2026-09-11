@@ -1,0 +1,10 @@
+{
+  "name": "quick-filler",
+  "private": true,
+  "workspaces": ["packages/shared", "apps/api", "apps/web"],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspace=packages/shared && npm run build --workspace=apps/web && npm run build --workspace=apps/api"
+  },
+  "engines": { "node": ">=20" }
+}
